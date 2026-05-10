@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD Pantun Nasihat & Kiasan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    font-size: 12pt;
+    color: #1a1a1a;
+    background: #f0f4f8;
+  }
+
+  /* ======== PAGE ======== */
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #f5f0e8;
+    margin: 0 auto 32px;
+    position: relative;
+    overflow: hidden;
+    padding: 50px 52px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* DEKORASI DAUN / BULATAN */
+  .deco {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.13;
+    background: #154360;
+  }
+  .deco.d1 { width: 180px; height: 180px; top: -60px; left: -60px; }
+  .deco.d2 { width: 120px; height: 120px; bottom: -40px; right: -40px; }
+  .deco.d3 { width: 80px; height: 80px; top: 40px; right: 30px; }
+  .deco.d4 { width: 60px; height: 60px; bottom: 80px; left: 20px; }
+
+  /* ======== COVER ======== */
+  .cover-bg {
+    background: linear-gradient(145deg, #154360 60%, #1a6fa8);
+    border-radius: 18px;
+    padding: 40px 36px 36px;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-bg::before {
+    content: '';
+    position: absolute;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    top: -80px; right: -60px;
+  }
+  .cover-bg::after {
+    content: '';
+    position: absolute;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    bottom: -60px; left: -40px;
+  }
+  .cover-flag { font-size: 22pt; letter-spacing: 6px; margin-bottom: 14px; }
+  .cover-lkpd {
+    font-size: 52pt;
+    font-weight: 800;
+    letter-spacing: 4px;
+    line-height: 1;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .cover-mapel {
+    font-size: 18pt;
+    font-weight: 700;
+    margin-top: 6px;
+    letter-spacing: 2px;
+  }
+  .cover-judul {
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 14px 0 20px;
+    display: inline-block;
+  }
+  .cover-identity {
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 12px 24px;
+    display: inline-flex;
+    gap: 32px;
+    font-size: 11pt;
+    margin-top: 10px;
+  }
+  .cover-identity .field { text-align: left; }
+  .cover-identity .field label { font-size: 9pt; opacity: 0.75; display: block; margin-bottom: 2px; }
+  .cover-identity .field .line {
+    border-bottom: 1.5px solid rgba(255,255,255,0.6);
+    min-width: 140px;
+    min-height: 20px;
+    display: block;
+  }
+  .cover-kel {
+    margin-top: 12px;
+    font-size: 10pt;
+    opacity: 0.8;
+    font-weight: 600;
+  }
+
+  /* ======== SECTION HALAMAN PENDUKUNG ======== */
+  .page-title {
+    text-align: center;
+    font-size: 18pt;
+    font-weight: 800;
+    color: #154360;
+    background: #d4e6f1;
+    border-radius: 10px;
+    padding: 10px 0;
+    margin-bottom: 22px;
+    letter-spacing: 1px;
+  }
+
+  .kata-pengantar-box {
+    background: #c8daea;
+    border-radius: 14px;
+    padding: 22px 26px;
+    font-size: 11.5pt;
+    line-height: 1.85;
+    color: #1a2e40;
+    text-align: justify;
+    flex: 1;
+  }
+  .kata-pengantar-box p { margin-bottom: 14px; }
+  .kata-pengantar-box .ttd {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 11pt;
+  }
+
+  /* ======== DAFTAR ISI ======== */
+  .daftar-isi-box {
+    background: #c8daea;
+    border-radius: 14px;
+    padding: 22px 28px;
+    flex: 1;
+  }
+  .daftar-isi-box .item {
+    display: flex;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px dashed #7fb3d3;
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: #154360;
+  }
+  .daftar-isi-box .item:last-child { border-bottom: none; }
+  .daftar-isi-box .item .dots {
+    flex: 1;
+    border-bottom: 2px dotted #7fb3d3;
+    margin: 0 10px;
+    height: 1px;
+  }
+  .daftar-isi-box .item .hal { color: #1a6fa8; font-weight: 800; }
+
+  /* ======== CP & TP ======== */
+  .cp-box {
+    background: #c8daea;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+  }
+  .cp-box .cp-label {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #1a6fa8;
+    margin-bottom: 4px;
+  }
+  .cp-box p { font-size: 11pt; line-height: 1.7; color: #1a2e40; }
+
+  .tp-box {
+    background: #c8daea;
+    border-radius: 14px;
+    padding: 18px 22px;
+    flex: 1;
+  }
+  .tp-box ol { padding-left: 20px; }
+  .tp-box ol li {
+    font-size: 11pt;
+    line-height: 1.75;
+    color: #1a2e40;
+    margin-bottom: 8px;
+  }
+
+  /* ======== PETUNJUK ======== */
+  .petunjuk-box {
+    background: #c8daea;
+    border-radius: 14px;
+    padding: 22px 26px;
+    flex: 1;
+  }
+  .petunjuk-box ol { padding-left: 20px; }
+  .petunjuk-box ol li {
+    font-size: 11.5pt;
+    line-height: 1.8;
+    color: #1a2e40;
+    margin-bottom: 10px;
+  }
+  .petunjuk-box ol li::marker { color: #154360; font-weight: 800; }
+
+  /* ======== RINGKASAN MATERI ======== */
+  .materi-area {
+    background: #c8daea;
+    border-radius: 14px;
+    padding: 20px 24px;
+    flex: 1;
+    min-height: 600px;
+  }
+  .materi-area .catatan {
+    font-size: 10pt;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+  .materi-kosong {
+    border: 2px dashed #7fb3d3;
+    border-radius: 10px;
+    min-height: 500px;
+    background: #f0f6fb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 11pt;
+    font-style: italic;
+  }
+
+  /* ======== TAHAP / SINTAKS ======== */
+  .tahap-label {
+    background: #154360;
+    color: #fff;
+    font-size: 13pt;
+    font-weight: 800;
+    padding: 10px 18px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tahap-label .num {
+    background: #fff;
+    color: #154360;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11pt;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .sub-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #d4e6f1;
+    color: #154360;
+    font-size: 10.5pt;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 4px 14px;
+    margin-bottom: 10px;
+    border: 1.5px solid #7fb3d3;
+  }
+
+  .instruksi {
+    background: #eaf4fb;
+    border-left: 5px solid #1a6fa8;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 11pt;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    color: #1a2e40;
+  }
+
+  /* ======== FORM ELEMENTS ======== */
+  .jawaban-box {
+    background: #fff;
+    border: 1.5px solid #7fb3d3;
+    border-radius: 10px;
+    min-height: 90px;
+    padding: 10px 12px;
+    margin: 8px 0;
+  }
+
+  .garis { border-bottom: 1.5px dashed #7fb3d3; min-height: 28px; margin: 6px 0; padding: 2px 4px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 11pt; }
+  th {
+    background: #154360;
+    color: #fff;
+    padding: 8px 10px;
+    text-align: center;
+    border: 1px solid #0e2f44;
+    font-weight: 700;
+  }
+  td { border: 1px solid #7fb3d3; padding: 8px 10px; vertical-align: top; background: #fff; }
+  td.no { text-align: center; width: 8%; background: #eaf4fb; }
+  .isian { background: #f8fcff; min-height: 32px; }
+  .isian-lg { background: #f8fcff; min-height: 54px; }
+
+  /* KARTU OBSERVASI */
+  .obs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+  .obs-card { border: 1.5px solid #1a6fa8; border-radius: 10px; overflow: hidden; }
+  .obs-head { background: #1a6fa8; color: #fff; font-size: 10pt; font-weight: 700; padding: 6px 12px; }
+  .obs-body { padding: 10px 12px; background: #f0f8ff; }
+  .obs-row { margin-bottom: 7px; }
+  .obs-row label { font-size: 9pt; color: #555; display: block; margin-bottom: 2px; }
+  .obs-line { border-bottom: 1px solid #85c1e9; min-height: 22px; }
+  .obs-line-lg { border-bottom: 1px solid #85c1e9; min-height: 38px; }
+
+  /* SCAFFOLD */
+  .scaffold { border: 1.5px dashed #1a6fa8; border-radius: 10px; padding: 14px 16px; margin: 10px 0; background: #eaf4fb; }
+  .scaffold-title { font-size: 10.5pt; font-weight: 700; color: #154360; margin-bottom: 10px; }
+  .sc-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .sc-label { background: #154360; color: #fff; border-radius: 6px; padding: 4px 8px; font-size: 9.5pt; font-weight: 700; text-align: center; }
+  .sc-line { border-bottom: 1.5px solid #85c1e9; min-height: 26px; }
+
+  /* KARYA FINAL */
+  .karya-final {
+    border: 2.5px solid #154360;
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: #eaf4fb;
+    margin: 12px 0;
+  }
+  .karya-baris { border-bottom: 1.5px solid #85c1e9; min-height: 34px; font-style: italic; font-size: 12pt; padding: 4px 6px; margin: 5px 0; }
+  .baris-hint { font-size: 9pt; color: #1a6fa8; margin-bottom: 2px; font-weight: 600; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 7px 6px 7px 32px;
+    border-bottom: 1px dashed #85c1e9;
+    font-size: 11pt;
+    position: relative;
+    line-height: 1.5;
+    color: #1a2e40;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before { content: "☐"; position: absolute; left: 6px; font-size: 14pt; color: #154360; top: 4px; }
+
+  /* REFLEKSI TABEL */
+  .refleksi-tbl th { background: #154360; }
+  .refleksi-tbl td.no { background: #eaf4fb; font-weight: 700; color: #154360; }
+  .refleksi-tbl td.centang { text-align: center; font-size: 16pt; background: #f8fcff; }
+
+  /* NOMOR HALAMAN */
+  .page-num {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #154360;
+    color: #fff;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10pt;
+    font-weight: 800;
+  }
+
+  /* TANDA TANGAN */
+  .ttd-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    font-size: 10.5pt;
+    color: #555;
+  }
+  .ttd-box { text-align: center; }
+  .ttd-box .ttd-line { border-bottom: 1px solid #555; min-width: 160px; min-height: 40px; margin: 6px 0 4px; }
+
+  /* PARAF GURU */
+  .paraf-row {
+    display: flex;
+    gap: 18px;
+    font-size: 9.5pt;
+    color: #555;
+    margin-top: 10px;
+    border-top: 1px dashed #85c1e9;
+    padding-top: 8px;
+  }
+  .paraf-row span { border-bottom: 1px solid #aaa; display: inline-block; min-width: 120px; }
+
+  @media print {
+    body { background: #fff; }
+    .page { margin-bottom: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HALAMAN 1: COVER ==================== -->
+<div class="page">
+  <div class="deco d1"></div><div class="deco d2"></div><div class="deco d3"></div>
+
+  <div class="cover-bg">
+    <div class="cover-flag">📚 ✏️ 🌿</div>
+    <div class="cover-lkpd">LKPD</div>
+    <div class="cover-mapel">Bahasa Indonesia</div>
+    <div class="cover-judul">Pantun Nasihat &amp; Kiasan Bertema Lingkungan</div>
+    <div style="font-size:10pt; opacity:0.75; margin-bottom:14px;">
+      Kurikulum Merdeka &nbsp;|&nbsp; Fase C &nbsp;|&nbsp; Kelas V/VI &nbsp;|&nbsp; Model: Project Based Learning (PjBL)
+    </div>
+    <div class="cover-identity">
+      <div class="field">
+        <label>Nama Siswa</label>
+        <span class="line"></span>
+      </div>
+      <div class="field">
+        <label>Kelas</label>
+        <span class="line" style="min-width:80px;"></span>
+      </div>
+      <div class="field">
+        <label>No. Absen</label>
+        <span class="line" style="min-width:80px;"></span>
+      </div>
+    </div>
+    <div class="cover-identity" style="margin-top:10px;">
+      <div class="field">
+        <label>Nama Kelompok</label>
+        <span class="line"></span>
+      </div>
+      <div class="field">
+        <label>Tanggal</label>
+        <span class="line" style="min-width:120px;"></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-top:auto; padding-top:24px;">
+    <div style="font-size:10pt; color:#154360; font-weight:700; background:#d4e6f1; border-radius:8px; padding:8px 20px; display:inline-block;">
+      Anggota Kelompok:
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+      <div class="garis" style="background:#fff; border:1px solid #85c1e9; border-radius:6px; padding:6px 10px; min-height:28px;"></div>
+      <div class="garis" style="background:#fff; border:1px solid #85c1e9; border-radius:6px; padding:6px 10px; min-height:28px;"></div>
+      <div class="garis" style="background:#fff; border:1px solid #85c1e9; border-radius:6px; padding:6px 10px; min-height:28px;"></div>
+      <div class="garis" style="background:#fff; border:1px solid #85c1e9; border-radius:6px; padding:6px 10px; min-height:28px;"></div>
+    </div>
+  </div>
+
+  <div class="page-num">I</div>
+</div>
+
+<!-- ==================== HALAMAN 2: KATA PENGANTAR ==================== -->
+<div class="page">
+  <div class="deco d1"></div><div class="deco d4"></div>
+  <div class="page-title">KATA PENGANTAR</div>
+
+  <div class="kata-pengantar-box">
+    <p>
+      Segala puji atas kehadirat Allah SWT karena dengan rahmat dan hidayah-Nya, penyusunan LKPD ini dapat diselesaikan dengan lancar dan tepat waktu. LKPD dengan materi <strong>"Menulis Pantun Nasihat dan Kiasan Bertema Lingkungan Sekitar Sekolah"</strong> ini disusun untuk memenuhi tugas mata kuliah sekaligus sebagai media pembelajaran yang inovatif berbasis Project Based Learning (PjBL).
+    </p>
+    <p>
+      LKPD ini dirancang untuk mengajak peserta didik tidak hanya memahami ciri-ciri pantun, tetapi juga mampu menciptakan karya pantun yang bermakna berdasarkan fakta lingkungan nyata yang mereka amati di sekitar sekolah. Melalui kegiatan proyek ini, diharapkan peserta didik dapat mengembangkan kemampuan berpikir kreatif, kepedulian terhadap lingkungan, dan keterampilan bekerja sama dalam kelompok.
+    </p>
+    <p>
+      Terima kasih kepada dosen pembimbing, teman-teman, dan keluarga yang telah memberikan dukungan penuh dalam proses pembuatan LKPD ini. Kami menyadari bahwa LKPD yang kami susun ini masih jauh dari kesempurnaan. Oleh karena itu, kritik dan saran yang membangun sangat kami harapkan demi penyempurnaan LKPD ini ke depannya.
+    </p>
+
+    <div class="ttd">
+      <p>Bangkalan, Mei 2026</p>
+      <br>
+      <p>Penulis</p>
+    </div>
+  </div>
+
+  <div class="page-num">II</div>
+</div>
+
+<!-- ==================== HALAMAN 3: DAFTAR ISI ==================== -->
+<div class="page">
+  <div class="deco d2"></div><div class="deco d3"></div>
+  <div class="page-title">DAFTAR ISI</div>
+
+  <div class="daftar-isi-box">
+    <div class="item">
+      <span>Kata Pengantar</span>
+      <span class="dots"></span>
+      <span class="hal">II</span>
+    </div>
+    <div class="item">
+      <span>Capaian dan Tujuan Pembelajaran</span>
+      <span class="dots"></span>
+      <span class="hal">IV</span>
+    </div>
+    <div class="item">
+      <span>Petunjuk Pengerjaan LKPD</span>
+      <span class="dots"></span>
+      <span class="hal">VI</span>
+    </div>
+    <div class="item">
+      <span>Ringkasan Materi</span>
+      <span class="dots"></span>
+      <span class="hal">1</span>
+    </div>
+    <div class="item">
+      <span>Tahap 1: Penentuan Pertanyaan Mendasar</span>
+      <span class="dots"></span>
+      <span class="hal">2</span>
+    </div>
+    <div class="item">
+      <span>Tahap 2: Mendesain Perencanaan Proyek</span>
+      <span class="dots"></span>
+      <span class="hal">3</span>
+    </div>
+    <div class="item">
+      <span>Tahap 3: Penyusunan Jadwal Pelaksanaan Proyek</span>
+      <span class="dots"></span>
+      <span class="hal">4</span>
+    </div>
+    <div class="item">
+      <span>Tahap 4: Memonitor Kemajuan Pelaksanaan Proyek</span>
+      <span class="dots"></span>
+      <span class="hal">5</span>
+    </div>
+    <div class="item">
+      <span>Tahap 5: Penilaian Hasil</span>
+      <span class="dots"></span>
+      <span class="hal">7</span>
+    </div>
+    <div class="item">
+      <span>Tahap 6: Evaluasi Proyek</span>
+      <span class="dots"></span>
+      <span class="hal">8</span>
+    </div>
+  </div>
+
+  <div class="page-num">III</div>
+</div>
+
+<!-- ==================== HALAMAN 4: CP & TP ==================== -->
+<div class="page">
+  <div class="deco d1"></div><div class="deco d4"></div>
+  <div class="page-title">CAPAIAN PEMBELAJARAN</div>
+
+  <div class="cp-box">
+    <div class="cp-label">Elemen: Menulis</div>
+    <p>
+      Peserta didik mampu menyampaikan perasaan berdasarkan fakta, imajinasi (dari diri sendiri dan orang lain) secara indah dan menarik dalam bentuk teks sastra dengan penggunaan kosakata secara kreatif.
+    </p>
+  </div>
+
+  <div class="page-title" style="margin-top:18px;">TUJUAN PEMBELAJARAN</div>
+
+  <div class="tp-box">
+    <ol>
+      <li>
+        Setelah mengamati contoh pantun nasihat dan kiasan, peserta didik dapat <strong>menjelaskan ciri-ciri pantun nasihat dan kiasan</strong> dengan tepat. <em>(C2)</em>
+      </li>
+      <li>
+        Setelah melakukan observasi lingkungan sekitar sekolah, peserta didik dapat <strong>mengidentifikasi minimal 3 isu lingkungan</strong> yang terjadi dengan tepat. <em>(C2)</em>
+      </li>
+      <li>
+        Melalui diskusi kelompok, peserta didik dapat <strong>menyusun jadwal kegiatan</strong> pembuatan pantun secara sistematis, logis, dan terperinci. <em>(C3)</em>
+      </li>
+      <li>
+        Dengan memanfaatkan data fakta tentang lingkungan sekitar, peserta didik dapat <strong>menciptakan pantun nasihat/kiasan</strong> yang terdiri atas 4 baris secara tepat. <em>(C6)</em>
+      </li>
+      <li>
+        Setelah menyelesaikan karya pantun, peserta didik dapat <strong>mempresentasikan hasil karya</strong> tersebut di depan teman, guru, atau warga sekolah dengan tepat. <em>(C5)</em>
+      </li>
+    </ol>
+  </div>
+
+  <div class="page-num">IV</div>
+</div>
+
+<!-- ==================== HALAMAN 5: PETUNJUK ==================== -->
+<div class="page">
+  <div class="deco d2"></div><div class="deco d3"></div>
+  <div class="page-title">PETUNJUK PENGERJAAN LKPD</div>
+
+  <div class="petunjuk-box">
+    <ol>
+      <li>Bacalah doa terlebih dahulu sebelum memulai pengerjaan tugas.</li>
+      <li>Duduklah bersama kelompok yang telah dibentuk oleh guru sebelumnya.</li>
+      <li>Siapkan alat tulis yang diperlukan sebelum memulai kegiatan.</li>
+      <li>Bacalah dengan seksama perintah pada setiap tahap kegiatan yang diberikan.</li>
+      <li>Kerjakan secara urut dari Tahap 1 sampai Tahap 6.</li>
+      <li>Diskusikan setiap pertanyaan bersama kelompokmu dan tuliskan jawaban terbaik kalian.</li>
+      <li>Tanyakan kepada guru jika ada perintah atau petunjuk yang belum dipahami.</li>
+      <li>Jaga kekompakan dan saling menghargai pendapat anggota kelompok.</li>
+    </ol>
+  </div>
+
+  <div class="page-num">V</div>
+</div>
+
+<!-- ==================== HALAMAN 6: RINGKASAN MATERI ==================== -->
+<div class="page">
+  <div class="deco d1"></div><div class="deco d4"></div>
+  <div class="page-title">RINGKASAN MATERI</div>
+
+  <div class="materi-area">
+    <p class="catatan">✏️ Ruang ringkasan materi — dapat diisi oleh guru sesuai kebutuhan pembelajaran.</p>
+    <div class="materi-kosong">
+      [ Isi materi pantun nasihat &amp; kiasan dapat dituliskan atau ditempel di sini ]
+    </div>
+  </div>
+
+  <div class="page-num">1</div>
+</div>
+
+<!-- ==================== HALAMAN 7: TAHAP 1 ==================== -->
+<div class="page">
+  <div class="deco d2"></div><div class="deco d3"></div>
+
+  <div class="tahap-label">
+    <span class="num">1</span>
+    Tahap 1: Penentuan Pertanyaan Mendasar
+  </div>
+
+  <div class="sub-label">✨ Ayo Berdiskusi!</div>
+
+  <div class="instruksi">
+    Setiap hari, lingkungan sekolah kita menghasilkan berbagai masalah lingkungan yang perlu mendapat perhatian. Bagaimana caranya kita menyampaikan keprihatinan, nasihat, atau harapan tentang isu lingkungan di sekitar sekolah ini dengan cara yang <strong>indah, menarik, dan mudah diingat</strong> sehingga warga sekolah tersentak dan mau berubah?
+  </div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 12px 0 6px;">
+    📝 Tulislah jawabanmu beserta alasannya!
+  </p>
+  <div class="jawaban-box"></div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 6px;">
+    Menurutmu, mengapa <u>pantun</u> bisa menjadi cara yang tepat untuk menyampaikan pesan lingkungan?
+  </p>
+  <div class="jawaban-box"></div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 6px;">
+    Isu lingkungan apa yang paling ingin kamu sampaikan kepada warga sekolah? Mengapa?
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Isu Lingkungan yang Ingin Disampaikan</th>
+        <th>Alasan Memilih Isu Ini</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="isian-lg">&nbsp;</td><td class="isian-lg">&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-num">2</div>
+</div>
+
+<!-- ==================== HALAMAN 8: TAHAP 2 ==================== -->
+<div class="page">
+  <div class="deco d1"></div>
+
+  <div class="tahap-label">
+    <span class="num">2</span>
+    Tahap 2: Mendesain Perencanaan Proyek
+  </div>
+
+  <div class="sub-label">🗂️ Ayo Rencanakan!</div>
+
+  <div class="instruksi">
+    Kalian akan melakukan kegiatan <strong>mengamati isu lingkungan di sekitar sekolah, menulis pantun berdasarkan fakta tersebut, dan mempresentasikan hasilnya</strong> kepada warga sekolah. Diskusikan bersama kelompokmu hal-hal berikut ini!
+  </div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 10px 0 8px;">A. Pembagian Tugas dalam Kelompok:</p>
+  <table>
+    <thead>
+      <tr>
+        <th class="no">No</th>
+        <th>Nama Anggota</th>
+        <th>Peran</th>
+        <th>Tugas yang Dikerjakan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="no">1</td><td class="isian">&nbsp;</td><td class="isian">Pencatat Fakta</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="no">2</td><td class="isian">&nbsp;</td><td class="isian">Pencari Kata/Rima</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="no">3</td><td class="isian">&nbsp;</td><td class="isian">Penulis Pantun</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="no">4</td><td class="isian">&nbsp;</td><td class="isian">Presentator</td><td class="isian">&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 8px;">B. Alat dan Bahan yang Diperlukan:</p>
+  <table>
+    <thead><tr><th>Alat</th><th>Bahan</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="isian" style="min-height:70px;">
+          <div class="garis"></div>
+          <div class="garis"></div>
+          <div class="garis"></div>
+        </td>
+        <td class="isian" style="min-height:70px;">
+          <div class="garis"></div>
+          <div class="garis"></div>
+          <div class="garis"></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 8px;">C. Langkah-Langkah Kegiatan Proyek:</p>
+  <table>
+    <thead><tr><th class="no">No</th><th>Langkah Kegiatan</th><th style="width:30%">Hasil yang Diharapkan</th></tr></thead>
+    <tbody>
+      <tr><td class="no">1</td><td class="isian">Observasi lingkungan sekitar sekolah</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="no">2</td><td class="isian">Mencatat fakta isu lingkungan</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="no">3</td><td class="isian">Menyusun draft pantun</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="no">4</td><td class="isian">Revisi &amp; finalisasi pantun</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="no">5</td><td class="isian">Latihan dan presentasi</td><td class="isian">&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-num">3</div>
+</div>
+
+<!-- ==================== HALAMAN 9: TAHAP 3 ==================== -->
+<div class="page">
+  <div class="deco d2"></div><div class="deco d3"></div>
+
+  <div class="tahap-label">
+    <span class="num">3</span>
+    Tahap 3: Penyusunan Jadwal Pelaksanaan Proyek
+  </div>
+
+  <div class="sub-label">🗓️ Ayo Sepakati!</div>
+
+  <div class="instruksi">
+    Bersama guru dan kelompokmu, susunlah jadwal pelaksanaan proyek pantun dari awal hingga presentasi. Sepakati waktu untuk setiap tahap kegiatan!
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="no">No</th>
+        <th>Tahap Kegiatan</th>
+        <th style="width:18%">Pertemuan ke-</th>
+        <th style="width:20%">Waktu (menit)</th>
+        <th style="width:20%">Penanggung Jawab</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="no">1</td>
+        <td>Observasi lingkungan sekitar sekolah</td>
+        <td class="isian" style="text-align:center;">2</td>
+        <td class="isian">&nbsp;</td>
+        <td class="isian">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="no">2</td>
+        <td>Diskusi data fakta + menyusun draft pantun</td>
+        <td class="isian" style="text-align:center;">2</td>
+        <td class="isian">&nbsp;</td>
+        <td class="isian">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="no">3</td>
+        <td>Revisi pantun + latihan presentasi</td>
+        <td class="isian" style="text-align:center;">2</td>
+        <td class="isian">&nbsp;</td>
+        <td class="isian">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="no">4</td>
+        <td>Presentasi hasil karya pantun</td>
+        <td class="isian" style="text-align:center;">2</td>
+        <td class="isian">&nbsp;</td>
+        <td class="isian">&nbsp;</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 16px 0 8px;">
+    📋 Garis Besar Rencana Kelompok Kami <em style="font-weight:400; font-size:10pt;">(disampaikan di akhir Pertemuan 1)</em>:
+  </p>
+  <div class="jawaban-box" style="min-height:110px;"></div>
+
+  <div class="paraf-row">
+    <span>✅ Disepakati bersama guru pada Pertemuan 1</span>
+    &nbsp;&nbsp;Paraf Guru: <span></span>
+    &nbsp;&nbsp;Catatan: <span style="min-width:180px;"></span>
+  </div>
+
+  <div class="page-num">4</div>
+</div>
+
+<!-- ==================== HALAMAN 10: TAHAP 4a — OBSERVASI ==================== -->
+<div class="page">
+  <div class="deco d1"></div>
+
+  <div class="tahap-label">
+    <span class="num">4</span>
+    Tahap 4: Memonitor Kemajuan Pelaksanaan Proyek
+  </div>
+
+  <div class="sub-label">🔍 Aktivitas 1 — Observasi Lapangan</div>
+
+  <div class="instruksi">
+    Keluarlah bersama kelompokmu! Amati area yang ditentukan guru (halaman, taman, selokan, tempat sampah, dll). Catat minimal <strong>3 isu lingkungan</strong> yang kamu temukan secara nyata!
+  </div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin-bottom:10px;">
+    Area Observasi: <span style="border-bottom:1.5px solid #7fb3d3; display:inline-block; min-width:220px;">&nbsp;</span>
+  </p>
+
+  <div class="obs-grid">
+    <div class="obs-card">
+      <div class="obs-head">🌿 Isu Lingkungan 1</div>
+      <div class="obs-body">
+        <div class="obs-row"><label>Nama Isu:</label><div class="obs-line"></div></div>
+        <div class="obs-row"><label>Fakta yang Diamati:</label><div class="obs-line-lg"></div></div>
+        <div class="obs-row"><label>Lokasi:</label><div class="obs-line"></div></div>
+        <div class="obs-row"><label>Dampak:</label><div class="obs-line"></div></div>
+      </div>
+    </div>
+    <div class="obs-card">
+      <div class="obs-head">🌊 Isu Lingkungan 2</div>
+      <div class="obs-body">
+        <div class="obs-row"><label>Nama Isu:</label><div class="obs-line"></div></div>
+        <div class="obs-row"><label>Fakta yang Diamati:</label><div class="obs-line-lg"></div></div>
+        <div class="obs-row"><label>Lokasi:</label><div class="obs-line"></div></div>
+        <div class="obs-row"><label>Dampak:</label><div class="obs-line"></div></div>
+      </div>
+    </div>
+    <div class="obs-card">
+      <div class="obs-head">♻️ Isu Lingkungan 3</div>
+      <div class="obs-body">
+        <div class="obs-row"><label>Nama Isu:</label><div class="obs-line"></div></div>
+        <div class="obs-row"><label>Fakta yang Diamati:</label><div class="obs-line-lg"></div></div>
+        <div class="obs-row"><label>Lokasi:</label><div class="obs-line"></div></div>
+        <div class="obs-row"><label>Dampak:</label><div class="obs-line"></div></div>
+      </div>
+    </div>
+    <div class="obs-card" style="border-color:#aaa;">
+      <div class="obs-head" style="background:#888;">🌱 Isu Lingkungan 4 (Bonus)</div>
+      <div class="obs-body">
+        <div class="obs-row"><label>Nama Isu:</label><div class="obs-line"></div></div>
+        <div class="obs-row"><label>Fakta yang Diamati:</label><div class="obs-line-lg"></div></div>
+        <div class="obs-row"><label>Lokasi:</label><div class="obs-line"></div></div>
+        <div class="obs-row"><label>Dampak:</label><div class="obs-line"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 12px 0 6px;">Isu yang dipilih kelompokmu untuk dijadikan pantun:</p>
+  <table>
+    <thead><tr><th>Isu yang Dipilih</th><th>Alasan Memilih Isu Ini</th></tr></thead>
+    <tbody><tr><td class="isian-lg">&nbsp;</td><td class="isian-lg">&nbsp;</td></tr></tbody>
+  </table>
+
+  <div class="paraf-row">
+    Dicek Guru: <span></span> &nbsp;&nbsp; Catatan: <span style="min-width:240px;"></span>
+  </div>
+
+  <div class="page-num">5</div>
+</div>
+
+<!-- ==================== HALAMAN 11: TAHAP 4b — PENULISAN PANTUN ==================== -->
+<div class="page">
+  <div class="deco d2"></div><div class="deco d3"></div>
+
+  <div class="tahap-label" style="background:#1a6fa8;">
+    <span class="num" style="color:#1a6fa8;">4</span>
+    Tahap 4: Memonitor Kemajuan Pelaksanaan Proyek
+  </div>
+
+  <div class="sub-label">✏️ Aktivitas 2 &amp; 3 — Bimbingan &amp; Penulisan Pantun</div>
+
+  <div class="instruksi">
+    Olah fakta hasil observasimu menjadi pantun! Ikuti langkah: <strong>fakta → imajinasi → pantun</strong>.
+  </div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 8px 0 6px;">A. Mengolah Fakta Menjadi Kosakata Kreatif:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Kata/Fakta Biasa</th>
+        <th>Kata Kreatif / Kiasan</th>
+        <th style="width:28%">Contoh dalam Kalimat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="isian" style="font-style:italic; color:#888;">Contoh: sampah</td>
+        <td class="isian" style="font-style:italic; color:#888;">kardus basah, bungkus coklat</td>
+        <td class="isian" style="font-style:italic; color:#888;">lidi berserak di sudut got</td>
+      </tr>
+      <tr><td class="isian">&nbsp;</td><td class="isian">&nbsp;</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="isian">&nbsp;</td><td class="isian">&nbsp;</td><td class="isian">&nbsp;</td></tr>
+      <tr><td class="isian">&nbsp;</td><td class="isian">&nbsp;</td><td class="isian">&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 12px 0 6px;">B. Alur Penulisan Pantun:</p>
+
+  <div class="scaffold">
+    <div class="scaffold-title">Langkah 1 — Tuliskan FAKTA dari hasil observasi:</div>
+    <div class="sc-row"><div class="sc-label">Fakta</div><div class="sc-line"></div></div>
+    <div class="sc-row"><div class="sc-label" style="visibility:hidden;">F</div><div class="sc-line"></div></div>
+  </div>
+
+  <div class="scaffold" style="border-color:#1a6fa8; background:#e8f4fb;">
+    <div class="scaffold-title" style="color:#1a6fa8;">Langkah 2 — Kembangkan dengan IMAJINASI (gunakan kata indah dan kiasan):</div>
+    <div class="sc-row"><div class="sc-label" style="background:#1a6fa8;">Imajinasi</div><div class="sc-line"></div></div>
+    <div class="sc-row"><div class="sc-label" style="background:#1a6fa8; visibility:hidden;">I</div><div class="sc-line"></div></div>
+  </div>
+
+  <div class="scaffold" style="border-color:#154360; border-width:2px; background:#dceefb;">
+    <div class="scaffold-title">Langkah 3 — Tulis PANTUN utuhmu (4 baris, rima a-b-a-b):</div>
+    <div class="sc-row"><div class="sc-label">Baris 1</div><div class="sc-line"></div></div>
+    <div class="sc-row"><div class="sc-label">Baris 2</div><div class="sc-line"></div></div>
+    <div class="sc-row"><div class="sc-label">Baris 3</div><div class="sc-line"></div></div>
+    <div class="sc-row"><div class="sc-label">Baris 4</div><div class="sc-line"></div></div>
+  </div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 6px;">C. Karya Pantun Final Kelompok Kami ✨</p>
+  <div class="karya-final">
+    <div style="font-size:10pt; color:#154360; font-weight:700; margin-bottom:10px;">
+      Judul Pantun: <span style="border-bottom:1.5px solid #85c1e9; display:inline-block; min-width:260px;">&nbsp;</span>
+    </div>
+    <div class="baris-hint">Baris 1 (Sampiran):</div><div class="karya-baris">&nbsp;</div>
+    <div class="baris-hint">Baris 2 (Sampiran):</div><div class="karya-baris">&nbsp;</div>
+    <div class="baris-hint">Baris 3 (Isi/Pesan):</div><div class="karya-baris">&nbsp;</div>
+    <div class="baris-hint">Baris 4 (Isi/Pesan):</div><div class="karya-baris">&nbsp;</div>
+    <div style="margin-top:10px; font-size:9.5pt; color:#555; display:flex; gap:20px; flex-wrap:wrap;">
+      <span>Rima baris 1 &amp; 3: <span style="border-bottom:1px solid #aaa; display:inline-block; min-width:70px;">&nbsp;</span></span>
+      <span>Rima baris 2 &amp; 4: <span style="border-bottom:1px solid #aaa; display:inline-block; min-width:70px;">&nbsp;</span></span>
+      <span>Jenis: <span style="border-bottom:1px solid #aaa; display:inline-block; min-width:100px;">&nbsp;</span></span>
+    </div>
+  </div>
+
+  <div class="paraf-row">
+    Disetujui Guru: <span></span> &nbsp;&nbsp; Catatan: <span style="min-width:240px;"></span>
+  </div>
+
+  <div class="page-num">6</div>
+</div>
+
+<!-- ==================== HALAMAN 12: TAHAP 5 — PRESENTASI ==================== -->
+<div class="page">
+  <div class="deco d1"></div><div class="deco d4"></div>
+
+  <div class="tahap-label">
+    <span class="num">5</span>
+    Tahap 5: Penilaian Hasil
+  </div>
+
+  <div class="sub-label">🎤 Saatnya Presentasi!</div>
+
+  <div class="instruksi">
+    Tampilkan pantun hasil karya kelompokmu di depan teman, guru, atau warga sekolah! Setelah presentasi, isi catatan berikut ini.
+  </div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 10px 0 6px;">A. Persiapan Sebelum Tampil:</p>
+  <ul class="checklist">
+    <li>Seluruh anggota kelompok sudah siap membacakan pantun dengan lantang</li>
+    <li>Kami sudah berlatih membaca dengan suara jelas dan ekspresif</li>
+    <li>Kami mampu menjelaskan makna dan pesan pantun kepada audiens</li>
+    <li>Media presentasi (poster/kertas karton) sudah disiapkan</li>
+    <li>Urutan anggota yang tampil sudah disepakati bersama</li>
+  </ul>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 8px;">B. Catatan Saat Presentasi:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Pertanyaan / Tanggapan dari Audiens</th>
+        <th>Jawaban / Respons Kelompok Kami</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="isian-lg">&nbsp;</td><td class="isian-lg">&nbsp;</td></tr>
+      <tr><td class="isian-lg">&nbsp;</td><td class="isian-lg">&nbsp;</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 8px;">C. Penilaian Antarteman:</p>
+  <p style="font-size:10pt; color:#555; margin-bottom:6px;">
+    Kelompok yang dinilai: <span style="border-bottom:1.5px solid #7fb3d3; display:inline-block; min-width:180px;">&nbsp;</span>
+  </p>
+  <table class="refleksi-tbl">
+    <thead>
+      <tr>
+        <th class="no">No</th>
+        <th>Aspek yang Dinilai</th>
+        <th style="width:10%">★★★★</th>
+        <th style="width:10%">★★★</th>
+        <th style="width:10%">★★</th>
+        <th style="width:10%">★</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="no">1</td><td>Kejelasan suara saat membacakan pantun</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td></tr>
+      <tr><td class="no">2</td><td>Kesesuaian ciri-ciri pantun (4 baris, rima a-b-a-b)</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td></tr>
+      <tr><td class="no">3</td><td>Kreativitas kosakata dan keindahan bahasa</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td></tr>
+      <tr><td class="no">4</td><td>Kedalaman pesan lingkungan yang disampaikan</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td></tr>
+      <tr><td class="no">5</td><td>Kepercayaan diri saat tampil</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td><td class="centang">&nbsp;</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:10pt; color:#555; margin-top:6px;">
+    Komentar/Apresiasi: <span style="border-bottom:1px solid #aaa; display:inline-block; min-width:340px;">&nbsp;</span>
+  </p>
+
+  <div class="page-num">7</div>
+</div>
+
+<!-- ==================== HALAMAN 13: TAHAP 6 — REFLEKSI ==================== -->
+<div class="page">
+  <div class="deco d2"></div><div class="deco d3"></div>
+
+  <div class="tahap-label">
+    <span class="num">6</span>
+    Tahap 6: Evaluasi Proyek
+  </div>
+
+  <div class="sub-label">💭 Refleksi</div>
+
+  <div class="instruksi">
+    Berilah tanda centang (✓) sesuai dengan apa yang kamu rasakan saat melakukan kegiatan proyek pantun ini!
+  </div>
+
+  <table class="refleksi-tbl">
+    <thead>
+      <tr>
+        <th class="no">No</th>
+        <th>Pernyataan</th>
+        <th style="width:12%">Ya</th>
+        <th style="width:12%">Tidak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="no">1</td>
+        <td>Apakah kamu menyukai kegiatan pembelajaran menulis pantun yang sudah dilakukan?</td>
+        <td class="centang">&nbsp;</td>
+        <td class="centang">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="no">2</td>
+        <td>Apakah pemahamanmu tentang pantun nasihat dan kiasan meningkat setelah kegiatan ini?</td>
+        <td class="centang">&nbsp;</td>
+        <td class="centang">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="no">3</td>
+        <td>Apakah kamu merasa bekerja dalam kelompok membantu kamu dalam membuat pantun?</td>
+        <td class="centang">&nbsp;</td>
+        <td class="centang">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="no">4</td>
+        <td>Apakah kamu suka kegiatan observasi langsung di lingkungan sekitar sekolah?</td>
+        <td class="centang">&nbsp;</td>
+        <td class="centang">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="no">5</td>
+        <td>Adakah kesulitan yang kamu alami saat membuat pantun?</td>
+        <td class="centang">&nbsp;</td>
+        <td class="centang">&nbsp;</td>
+      </tr>
+      <tr>
+        <td class="no">6</td>
+        <td>Apakah kamu merasa lebih peduli terhadap isu lingkungan setelah kegiatan ini?</td>
+        <td class="centang">&nbsp;</td>
+        <td class="centang">&nbsp;</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 18px 0 8px;">
+    Apa hal paling berkesan yang kamu rasakan selama mengikuti proyek pantun ini?
+  </p>
+  <div class="jawaban-box" style="min-height:80px;"></div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 8px;">
+    Apa yang akan kamu perbaiki jika membuat pantun lagi ke depannya?
+  </p>
+  <div class="jawaban-box" style="min-height:80px;"></div>
+
+  <p style="font-size:11pt; font-weight:700; color:#154360; margin: 14px 0 8px;">
+    Pesan lingkungan yang ingin aku sampaikan kepada dunia melalui pantunku:
+  </p>
+  <div class="jawaban-box" style="min-height:70px; font-style:italic;"></div>
+
+  <div style="text-align:right; margin-top:20px; font-size:10pt; color:#555;">
+    Nilai: __________ &nbsp;|&nbsp; Paraf Guru: __________
+  </div>
+
+  <div class="page-num">8</div>
+</div>
+
+</body>
+</html>
